@@ -20,6 +20,17 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - 새로 설치할 때는 `skills add`에 `--copy`를 붙인다. 붙이지 않으면 symlink로 설치된다. `skills-lock.json`에 `installMode: copy`가 남아 있으면 `skills update`와 `skills install`도 복사로 설치한다.
 - `update-project-skills` 등 스킬 본문이 `.claude/skills/<name>`을 symlink로 가정하거나 검증하더라도 이 방식이 우선한다.
 
+# Vercel AI SDK
+
+<!-- BEGIN:ai-sdk-agent-rules -->
+
+- 이 프로젝트는 언어 모델 호출에 Vercel AI SDK(`ai` 패키지)를 쓴다. `ai-sdk` 스킬(출처 `vercel/ai`)을 따른다.
+- AI SDK를 쓰는 코드를 쓰기 전에 설치된 버전의 문서를 먼저 읽는다. 패키지가 설치되어 있으면 `node_modules/ai/docs/`와 `node_modules/ai/src/`가 기준이다. 기억에 의존하지 않는다.
+- 패키지에 없는 내용은 공식 문서에서 가져온다. 최신 문서는 `https://ai-sdk.dev/llms.txt`와 `https://ai-sdk.dev/sitemap.md`이고, 페이지별 Markdown은 문서 URL 끝에 `.md`를 붙여 받는다. 가져온 내용은 설치된 `ai`의 메이저 버전과 맞는지 확인한다(v7은 `/docs`, v6는 `/v6/docs`).
+- 가져오지 못했으면 캐시된 기억으로 대신하지 말고 막혔다고 보고한다.
+
+<!-- END:ai-sdk-agent-rules -->
+
 # 브라우저 검증
 
 - 실행 중인 앱의 런타임 검증은 `next-dev-loop` 스킬(`/_next/mcp` + `agent-browser`)로 한다. 브라우저 확인을 요구하는 다른 스킬(`implement`, `build-prototype` 등)도 같은 도구를 쓴다.
