@@ -182,6 +182,25 @@ describe("뽑기 처리 (인수 조건 3–6)", () => {
     }
   });
 
+  test("타임아웃, 속도 제한, 형식 오류 같은 다른 실패는 일반 오류로 남는다", async () => {
+    for (const thrown of [
+      Object.assign(new Error("The operation timed out."), { name: "TimeoutError" }),
+      new Error("Failed after 3 attempts. Last error: Rate limit exceeded"),
+      new Error("No object generated: response did not match schema."),
+    ]) {
+      const d = deps({
+        model: async () =>
+          new MockLanguageModelV4({
+            doGenerate: async () => {
+              throw thrown;
+            },
+          }),
+      });
+      expect(await interpret(base, d)).toEqual({ status: "error" });
+      expect(d.recordDraw).not.toHaveBeenCalled();
+    }
+  });
+
   test("형식이 어긋나거나 필드가 비면 error이다", async () => {
     for (const out of [{ nope: 1 }, { ...okOutput, future: " " }]) {
       const d = deps({ model: async () => readingModel(out) });
