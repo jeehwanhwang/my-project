@@ -5,6 +5,8 @@ import { SLOTS, type Card } from "./deck";
 import type { Spread } from "./draw";
 
 export const WORRY_MAX_LENGTH = 200;
+/** 모델이 응답하지 않을 때 화면이 멈추지 않도록 실패로 넘기는 시간 */
+const MODEL_TIMEOUT_MS = 45_000;
 /** 해석 전체(과거·현재·미래·마무리 합산)의 글자 수 범위. 인수 조건 12의 "정해진 분량". */
 export const READING_LENGTH = { min: 200, max: 700 } as const;
 
@@ -53,7 +55,9 @@ export function buildPrompt(worry: string, spread: Spread): string {
     (card: Card, i) =>
       `- ${SLOTS[i]}: ${card.numeral}. ${card.name} (${card.englishName})`,
   );
-  return `<worry>\n${worry}\n</worry>\n\n뽑힌 카드(모두 정방향):\n${lines.join("\n")}`;
+  // 고민이 </worry>로 구분자를 닫고 지시문을 끼워 넣지 못하게 한다.
+  const safeWorry = worry.replace(/<\/?worry>/gi, "");
+  return `<worry>\n${safeWorry}\n</worry>\n\n뽑힌 카드(모두 정방향):\n${lines.join("\n")}`;
 }
 
 export async function generateReading(args: {
@@ -67,7 +71,7 @@ export async function generateReading(args: {
     system: SYSTEM_PROMPT,
     prompt: buildPrompt(args.worry, args.spread),
     output: Output.object({ schema: readingSchema }),
-    abortSignal: args.abortSignal,
+    abortSignal: args.abortSignal ?? AbortSignal.timeout(MODEL_TIMEOUT_MS),
   });
   if (output.crisis) return { crisis: true };
   const { past, present, future, closing } = output;
