@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-27",
+    "tags": [
+      "general"
+    ],
+    "worry": "새 프로젝트 팀원이 전부 처음 보는 사람들이에요",
+    "cardIds": [
+      18,
+      2,
+      4
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거의 달(The Moon) 쪽은, 처음엔 화면 속 친절한 말만 믿고 “이거 내가 할 수 있을까?” 싶은 막연함이 있었던 흐름이에요. 팀도 사람도 낯설어서 그림자처럼 정보가 살짝씩 새던 시기랄까요.",
+    "present": "현재의 여사제(The High Priestess)는요, 지금 어색한 침묵을 일부러 즐기고 있는 단계 같아요. 질문은 속도를 늦추고 대신 관찰을 늘리면, 상대가 어떤 스타일인지 먼저 딱 읽히겠어요. 회의 때 말이 적어도 ‘전략적으로 조용’이면 됩니다.",
+    "future": "미래의 황제(The Emperor)는 결국 판을 당신 쪽으로 정렬하는 카드예요. 처음 보는 팀원들이라도 역할·기준·업무 흐름을 딱 잡아주면, “아 이 팀은 굴러가네?”가 생겨요. 당신이 리모컨 쥐는 느낌, 딱 그거예요.",
+    "closing": "낯섦은 잠깐이고, 정리되면 당신이 주도권을 잡게 될 거예요. 침대에서도 마음은 천천히 안정 모드로 가도 괜찮아요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

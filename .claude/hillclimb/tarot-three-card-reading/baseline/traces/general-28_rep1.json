@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-28",
+    "tags": [
+      "general"
+    ],
+    "worry": "마음이 허전한데 이유를 모르겠어요",
+    "cardIds": [
+      15,
+      21,
+      3
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거의 XV. 악마 카드는요, 이유 모를 허전함의 “속도감 있는 이전 버전”을 보여줘요. 뭔가에 계속 맞춰 달리다 보니, 내 마음이 잠깐 멈출 때 밥 먹는 타이밍처럼 툭 끊긴 느낌이요.",
+    "present": "현재의 XXI. 세계는요, 일단 상황 자체는 꽤 ‘완성’ 쪽이에요. 해야 할 것들 체크하고 끝났는데도 허전하다… 그럴 때 세계는 “이제 다음 스테이지로 넘어갈 때예요”라고 조용히 말해주는 카드예요.",
+    "future": "미래의 III. 여황제는요, 결국 해결이 ‘분위기’에서 와요. 누가 치유해준다기보다, 내 방의 조명이나 베개 각도 같은 사소한 것부터 포근하게 바꾸면 마음이 다시 살짝 채워질 거예요. 허전함이 맛있는 간식 신호일 수도요.",
+    "closing": "지금의 비어 있음은 고장이라기보다 다음 기분으로 갈아타는 예고 같아요, 천천히 채워가면 됩니다."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-24",
+    "tags": [
+      "general"
+    ],
+    "worry": "비밀번호를 또 까먹어서 재설정 중이에요",
+    "cardIds": [
+      10,
+      11,
+      8
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거의 X. 운명의 수레바퀴는요, 비밀번호가 당신을 피해 달아나다가도 어느 순간 “드르륵” 하고 다시 만난 운 느낌이에요. 분명 어딘가에 저장돼 있는데 손이 안 닿는 그 상태요.",
+    "present": "현재의 XI. 정의는 재설정 화면에서 딱 정직하게 확인 절차를 밟고 있는 거예요. 숫자 몇 개랑 대소문자, 특수문자… 당신이 틀린 게 아니라 시스템이 “서류 작성하듯” 굴리는 중이죠. 이번엔 통과할 확률이 높아요.",
+    "future": "미래의 VIII. 힘은 비밀번호를 ‘억지로 기억’이 아니라 ‘감으로 길들이기’로 해결하는 흐름이에요. 어렵게 느껴져도, 한 번 정해두면 그 뒤로는 스스로 잘 따라오는 잠금 장치가 되겠다는 거죠.",
+    "closing": "오늘의 재설정은 좀 귀찮아도, 끝내면 마음이 가벼워질 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

@@ -10,6 +10,8 @@ async function draw(page: Page, worry: string) {
 
 test("고민을 넣으면 자리 이름과 그림이 있는 카드 3장과 해석이 나온다 (1, 7)", async ({ page }) => {
   await page.goto("/");
+  await expect(page).toHaveTitle("자기 전 3분 타로");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("자기 전 3분 타로");
   await expect(page.getByRole("button", { name: "카드 3장 뽑기" })).toBeDisabled();
 
   await draw(page, "내일 발표가 걱정돼요");

@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-04",
+    "tags": [
+      "general"
+    ],
+    "worry": "월요일 아침이 벌써부터 무서워요",
+    "cardIds": [
+      5,
+      20,
+      14
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 교황( V )이 딱 앉아 있었네요. 월요일이면 늘 “규칙대로” 해야 하는 느낌, 복장 정돈하고 할 일 체크하던 그 모드요. 그래서 무서움이 생기기 전에 이미 마음이 먼저 예행연습을 했나 봐요.",
+    "present": "현재는 심판( XX ). 아침에 알람이 “자, 일어나!” 하고 크게 부르는 타입이라, 머릿속에서 해야 할 말·해야 할 일들이 한꺼번에 소환되는 느낌이에요. 마치 카톡 단체방처럼 ‘응답하라’가 울려서 무섭게 느껴진 거죠.",
+    "future": "미래는 절제( XIV ). 무서운 월요일도 결국엔 물 조절하듯 톤을 맞추면 돼요. 아침을 대충 1단으로 시작하고, 커피 한 모금에 속도도 천천히 맞추면 마음이 덜 튀어요. 월요일이 주인공이 아니라 조연으로 내려오겠네요.",
+    "closing": "오늘 밤은 일단 침대에 한표, 내일 아침은 절제 모드로 가볍게 통과해 봐요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

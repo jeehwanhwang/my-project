@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-07",
+    "tags": [
+      "general"
+    ],
+    "worry": "오늘 하루 종일 기분이 그냥 멍해요",
+    "cardIds": [
+      3,
+      13,
+      17
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "III. 여황제예요. 예전에 뭔가 “나도 좀 챙겨볼까” 하며 컨디션을 꾸렸던 때가 있었을 거예요. 침대 옆에 물 한 컵 두는 그 마음 같은 거요.",
+    "present": "현재 XIII. 죽음 카드가 나왔네요. 무서운 예언이라기보다, 오늘 기분 멍함이 “필터 꺼짐”처럼 싹 정리되는 중이라는 느낌이에요. 끝내야 할 잡생각이 타닥타닥 사라지는 타이밍!",
+    "future": "미래 XVII. 별은요, 밤하늘처럼 맑게 돌아오는 흐름이에요. 오늘처럼 멍한 날도 내일의 사소한 희망(문자 한 줄, 따뜻한 샤워, 좋아하는 노래)로 보정될 확률이 커요.",
+    "closing": "그러니까 지금은 고장이 아니라 리셋 버튼 누르는 시간이에요, 내일은 별빛처럼 다시 살아나실 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

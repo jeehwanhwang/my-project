@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-25",
+    "tags": [
+      "general"
+    ],
+    "worry": "올해 목표로 세운 책 50권이 아직 3권이에요",
+    "cardIds": [
+      17,
+      18,
+      20
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거 카드 별(The Star)이요. 처음엔 “올해는 50권!” 하고 별빛처럼 반짝이는 목표를 딱 정해두신 느낌이죠. 출발할 때는 종이책 표지에 손이 먼저 가더라고요.",
+    "present": "현재는 달(The Moon). 3권 남은 게 아니라, 자꾸 “혹시 내가 이상하게 읽는 중인가?” 같은 불안이 파도처럼 올라오는 구간 같아요. 표지 넘길 타이밍만 늦어도 달이 더 크게 보여서요. 내일로 미룬 메모가 달 그림자에 숨어있을 수도요.",
+    "future": "미래는 심판(Judgement). 생각보다 엄청 시끄러운 사건이 아니라, 잠깐 정리하면 ‘이제 인정하자, 내가 할 수 있는 방식으로’ 모드가 와요. 놓친 책들은 다시 태그 붙여서 재정비되고, 읽은 건 쌓여서 점검처럼 딱 드러날 거예요.",
+    "closing": "결국 오늘의 달은 밤을 밝히기 위한 무대라서, 심판 카드처럼 다시 시작을 예쁘게 선언해볼 수 있어요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

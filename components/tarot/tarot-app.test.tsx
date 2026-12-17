@@ -28,6 +28,11 @@ async function submit(user: ReturnType<typeof userEvent.setup>, text = "내일 �
   await user.click(screen.getByRole("button", { name: "카드 3장 뽑기" }));
 }
 
+test("앱 제목은 자기 전 3분 타로이다", () => {
+  render(<TarotApp initialLimited={false} />);
+  expect(screen.getByRole("heading", { level: 1, name: "자기 전 3분 타로" })).toBeInTheDocument();
+});
+
 test("빈 입력이면 뽑기 버튼이 비활성이다 (인수 조건 3)", async () => {
   const user = userEvent.setup();
   render(<TarotApp initialLimited={false} />);
@@ -66,6 +71,8 @@ test("위기 입력이면 카드와 해석 없이 고정 안내와 109만 보인
 
   const box = await screen.findByTestId("crisis-guidance");
   expect(box).toHaveTextContent(CRISIS_GUIDANCE.body);
+  // 제목은 위기 안내 화면에서도 같다.
+  expect(screen.getByRole("heading", { level: 1, name: "자기 전 3분 타로" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /109/ })).toHaveAttribute("href", "tel:109");
   expect(screen.queryByTestId("tarot-slot")).toBeNull();
   expect(screen.queryByTestId("reading")).toBeNull();

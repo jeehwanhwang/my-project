@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-06",
+    "tags": [
+      "general"
+    ],
+    "worry": "새로 산 운동화가 비 오는 날 첫 출근에 딱 걸렸어요",
+    "cardIds": [
+      13,
+      10,
+      7
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "XIII. 죽음 카드예요. 새 운동화는 어제까지는 ‘새 냄새’였는데, 비 오는 날 첫 출근에서 딱 현실 모드로 바뀌는 느낌이죠. 오래 묵힌 고민이 아니라도 신발 한 켤레가 판을 바꾸긴 해요.",
+    "present": "X. 운명의 수레바퀴가 굴러가요. 오늘은 “왜 하필 지금?” 같은 타이밍인데, 사실 출근길은 운이 한 번 스윽 돌리는 구간일 수 있어요. 비가 와도 회사 도착은 미리 정해진 루트…처럼요.",
+    "future": "VII. 전차예요. 결국 동선이 깔끔하게 정리되고, 당신이 페이스를 잡게 됩니다. 빗길에서도 씩씩하게 걸어 들어가서, 신발도 ‘이제 내 역할 안다’ 하고 따라올 거예요.",
+    "closing": "첫 출근은 비에 젖어도, 기분은 자꾸 앞으로 굴러갈 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

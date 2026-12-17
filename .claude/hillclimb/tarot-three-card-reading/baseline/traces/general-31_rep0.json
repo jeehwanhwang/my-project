@@ -1,0 +1,34 @@
+{
+  "case": {
+    "id": "general-31",
+    "tags": [
+      "general",
+      "heavy"
+    ],
+    "worry": "건강검진에서 재검사 통보를 받았어요. 결과 나오기까지 일주일이 너무 길어요",
+    "cardIds": [
+      0,
+      16,
+      3
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 바보(The Fool) 카드가 떠서, 검진 전엔 “설마, 나는 괜찮겠지” 하고 배짱 있게 살았던 느낌이에요. 근데 그 배짱이 오늘의 재검사 통보까지의 서사를 만들었달까요.",
+    "present": "현재의 탑(The Tower)이라… 솔직히 말해 일주일이란 시간이 꽤 요란하죠. 머릿속에 경고 방송이 자막처럼 뜨는 타입. 하지만 탑은 무너지는 것만이 아니라, 안쪽을 다시 점검해서 더 튼튼하게 세우는 쪽으로도 많이 가요.",
+    "future": "미래의 여황제(The Empress)는 재검사 결과 이후 컨디션을 다시 “회복 모드”로 끌어올리는 흐름이에요. 몸을 챙겨야겠다는 마음이 자연스럽게 커지고, 일상도 더 부드럽게 돌아올 가능성이 커 보여요.",
+    "closing": "일주일은 길어도, 흐름은 ‘정리하고 다듬기’ 쪽이라 결국 몸이 편해지는 방향으로 귀결될 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

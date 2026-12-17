@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-12",
+    "tags": [
+      "general"
+    ],
+    "worry": "카톡 답장을 세 시간째 안 하는 사람이 있어요",
+    "cardIds": [
+      12,
+      11,
+      10
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 뽑힌 XII. 매달린 사람은, “일단 멈춰두고 상대 반응 기다리는” 그 시간 자체예요. 카톡 보낸 뒤 손가락은 배달 앱처럼 새로고침만 눌렀겠죠.",
+    "present": "현재의 XI. 정의는 딱 그 포인트예요. 답장을 안 하는 게 무심해서인지, 아니면 뭔가를 따져보는 중인지 ‘기준’이 생기는 흐름 같아요. 오늘은 감정으로 추궁하기보다, 말투나 상황 정리가 핵심이에요.",
+    "future": "미래의 X. 운명의 수레바퀴는 바퀴가 돌아가듯 답장이 다시 붙는 타이밍을 말해요. 안 답하던 사람이 갑자기 나타나거나, 분위기가 툭 바뀌는 날이 와요. 그때는 당신도 “나 왜 이렇게 열받지?” 모드에서 “아하” 모드로 전환될 거예요.",
+    "closing": "결국 말은 돌아오게 되어 있어요, 오늘은 침대에서 마음만 먼저 정리해요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

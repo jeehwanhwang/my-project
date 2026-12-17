@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-06",
+    "tags": [
+      "general"
+    ],
+    "worry": "새로 산 운동화가 비 오는 날 첫 출근에 딱 걸렸어요",
+    "cardIds": [
+      13,
+      10,
+      7
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거엔 XIII. 죽음(Death) 카드가 딱이었어요. 새 운동화의 ‘기대감’이 잠깐 끝나고, 비에 젖기 전의 설렘이 싹 정리된 느낌이랄까요. 그래도 이건 끝이 아니라 갈아입기 모드예요.",
+    "present": "현재는 X. 운명의 수레바퀴(Wheel of Fortune). 비 오는 날 첫 출근, 완전 운전대 잡히는 타이밍이네요. 바퀴가 굴러가듯 상황이 한 바퀴 돌아 “그래도 출근은 된다”로 수습되는 흐름이에요. 신발도 축축한 운명을… 잠깐 겪고 마는 정도!",
+    "future": "미래는 VII. 전차(Chariot). 이제는 속도 붙어요. 출근길에 신발이 멀쩡해 보이든 말든, 당신 걸음이 중심이에요. 젖은 자국이 ‘실패’가 아니라 ‘전차 퍼포먼스’처럼 버티는 스토리가 되겠죠.",
+    "closing": "오늘은 비가 잠깐 섞였을 뿐, 전차 타고 당신 리듬대로 잘 굴러갈 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

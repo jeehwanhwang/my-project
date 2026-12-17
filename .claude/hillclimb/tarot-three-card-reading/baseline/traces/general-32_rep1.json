@@ -1,0 +1,34 @@
+{
+  "case": {
+    "id": "general-32",
+    "tags": [
+      "general",
+      "heavy"
+    ],
+    "worry": "전세 보증금을 못 돌려받을까 봐 잠이 안 와요",
+    "cardIds": [
+      16,
+      11,
+      2
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거엔 XVI. 탑이 딱! 전세 계약서 한 장이 생각보다 “삐끗”해버린 느낌이었겠어요. 집도 사람도 가끔은 벽처럼 단단한 줄 알았는데, 바람 한 번에 구조가 재배치되거든요.",
+    "present": "현재는 XI. 정의라서요, 답은 결국 ‘맞춰지는 쪽’으로 가요. 보증금 관련해서는 말로만 휘발되는 게 아니라, 문서/절차/증빙 같은 걸 세워서 처리할 운이에요. 지금 잠이 안 오더라도, 내일 눈 뜨면 할 일 목록이 더 또렷해질 듯해요.",
+    "future": "미래엔 II. 여사제가 와요. 이건 “남의 속도 말려두는” 카드라기보다, 당신이 정보를 차분히 모으고 타이밍을 재는 흐름이에요. 마음은 조용해지고, 판이 풀리는 실마리가 은근히 보일 거예요.",
+    "closing": "불안이 침대 맡에서 늘어지더라도, 결국은 정리되는 밤이 와요. 내일은 조금 더 편한 숨으로 시작해요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

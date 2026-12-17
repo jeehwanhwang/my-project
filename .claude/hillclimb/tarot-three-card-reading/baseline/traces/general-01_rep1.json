@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-01",
+    "tags": [
+      "general"
+    ],
+    "worry": "내일 발표인데 슬라이드가 아직 반밖에 안 됐어요",
+    "cardIds": [
+      19,
+      3,
+      12
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거의 XIX 태양 덕분에 이미 “내가 뭘 해야 하는지” 감은 제대로 잡으셨어요. 어제는 뭔가 잘 굴러가서 불 켜진 것처럼 자신감이 있었던 느낌이죠?",
+    "present": "현재의 III 여황제는 슬라이드 반을 남겨두고도 충분히 예쁘게 정리될 타이밍이에요. 지금 하실 일은 발표 내용보다 디자인 담당으로 바꾸는 거예요. 표지 한 장, 핵심 문장 세 줄, 그리고 스스로 ‘아 이거 내 말이네’ 하는 그림/도표만 얹어 주세요.",
+    "future": "미래의 XII 매달린 사람은 내일이 좀 멈칫한 날일 수 있어도요, 결국 그 “매달린” 순간이 정답을 찾아줘요. 급하게 줄 긋다가도 생각이 딱 멈추는 포인트가 생기고, 거기서 말이 편해지실 거예요. 반쪽 슬라이드는 곧 완성됩니다.",
+    "closing": "내일 발표는 태양의 감각에 여황제의 감성, 매달린 사람의 한 방이 합쳐져서 무사히 통과될 흐름이에요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

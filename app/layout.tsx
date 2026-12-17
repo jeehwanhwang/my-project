@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "오늘의 타로",
+  title: "자기 전 3분 타로",
   description: "고민을 적으면 타로 카드 3장이 재치 있게 풀어 드려요",
 };
 

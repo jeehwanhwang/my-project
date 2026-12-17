@@ -1,0 +1,34 @@
+{
+  "case": {
+    "id": "general-33",
+    "tags": [
+      "general",
+      "heavy"
+    ],
+    "worry": "이번 달 카드값이 월급보다 많이 나왔어요",
+    "cardIds": [
+      13,
+      5,
+      6
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 XIII. 죽음(Death)이 떴네요. 이번 달 카드값이 “월급보다 더” 튀어나온 건, 예전의 결제 습관이 조용히 끝나고 새 규칙이 들어오는 신호 같아요. 영수증도 끝물 처리 들어간 느낌?",
+    "present": "현재는 V. 교황(The Hierophant). 이 카드는 교과서처럼 딱딱한 기준을 좋아해서, ‘카드값을 줄이는 건 정답 루트’라고 말해요. 월급날 자동이체/한도 같은 정해진 방식으로 다시 맞추면, 혼자 급발진한 계산기가 예절 바르게 앉을 거예요.",
+    "future": "미래는 VI. 연인(The Lovers). 여기서는 “돈이랑 관계”가 동반 회복되는 흐름이에요. 지출도 누군가와 약속처럼 맞춰지고, 당신도 ‘아끼는 재미’가 붙으면서 다음 달엔 덜 흔들릴 가능성이 커요. 결국 카드가 선택을 요구하는 카드... 당신은 현명하게 고르면 돼요.",
+    "closing": "지금은 정리의 타이밍이고, 곧 월급이 다시 주인공으로 돌아올 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

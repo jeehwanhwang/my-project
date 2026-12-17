@@ -88,7 +88,7 @@ export function TarotApp({ initialLimited }: { initialLimited: boolean }) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h1 className="font-heading text-2xl font-semibold tracking-tight">오늘의 타로</h1>
+        <h1 className="font-heading text-2xl font-semibold tracking-tight">자기 전 3분 타로</h1>
         <p className="text-[0.9375rem] leading-normal text-muted-foreground">
           오늘 마음에 걸리는 일을 적으면, 카드 세 장이 가볍게 풀어 드려요.
         </p>

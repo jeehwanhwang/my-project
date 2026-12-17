@@ -1,0 +1,34 @@
+{
+  "case": {
+    "id": "general-37",
+    "tags": [
+      "general",
+      "heavy"
+    ],
+    "worry": "친한 친구와 크게 싸우고 연락이 끊겼어요",
+    "cardIds": [
+      3,
+      16,
+      17
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 III. 여황제는 딱 ‘친구 모드’였어요. 서로의 일상을 챙기고, 괜찮은 척 웃어주는 그 습관이 쌓여서 관계가 되게 든든했거든요. 근데 그만큼 기대치도 은근 커졌죠.",
+    "present": "현재 XVI. 탑은 연락이 끊긴 순간이랑 찰떡이에요. 갑자기 와르르 무너졌다기보다, 서로가 쌓아둔 방식(말투, 타이밍, 오해)이 ‘잠깐 멈춤’ 신호를 받은 느낌! 지금은 대화 구조를 다시 짜는 중이에요.",
+    "future": "미래 XVII. 별은 다시 빛 봐요. 잠수처럼 사라졌다가도, 솔직하게 한 번만 ‘내가 이렇게 느꼈어’라고 고백하면 분위기가 서서히 풀릴 카드예요. 완전 새로 시작이라기보다, 잃었던 신뢰를 복구하는 방향으로요.",
+    "closing": "오늘의 탑은 끝이 아니라 리셋이라서, 내일은 별처럼 다시 길이 보이실 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

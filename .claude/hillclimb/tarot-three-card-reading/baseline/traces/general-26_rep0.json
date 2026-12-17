@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-26",
+    "tags": [
+      "general"
+    ],
+    "worry": "같이 사는 룸메이트가 설거지를 안 해요",
+    "cardIds": [
+      8,
+      20,
+      17
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거엔 VIII. 힘(Strength) 카드처럼, “내가 좀 참지 뭐” 모드로 룸메이트 설거지 파도를 손으로 잡아끌고 있었어요. 당신의 인내가 스펀지처럼 다 흡수했달까.",
+    "present": "현재 XX. 심판(Judgement)은 이제 차례가 바뀌는 느낌이에요. 누가 봐도 애매하게 넘긴 설거지들이 ‘있었음!’ 하고 소환될 타이밍. 말투는 괜찮게, 대신 타이밍은 딱 정해두면 효과가 나요. 마감 전 10분 같은 거요, 알림도 가능?",
+    "future": "미래 XVII. 별(The Star)은 분위기가 맑아져요. 서로 “우리 집은 청소가 곧 예의” 같은 룰을 반쯤 합의하고, 설거지 걱정이 하늘의 별처럼 멀어지죠. 한 번 정리되면, 다음부턴 당신이 할 일이 더 가벼워져요.",
+    "closing": "오늘은 당신이 참는 사람에서, 리듬을 맞추는 사람으로 한 발 전환되는 날이에요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

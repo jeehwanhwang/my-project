@@ -1,0 +1,34 @@
+{
+  "case": {
+    "id": "general-31",
+    "tags": [
+      "general",
+      "heavy"
+    ],
+    "worry": "건강검진에서 재검사 통보를 받았어요. 결과 나오기까지 일주일이 너무 길어요",
+    "cardIds": [
+      0,
+      16,
+      3
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거엔 The Fool, 검진 받으면서 “설마 큰일이 있겠어?” 하고 스스로를 살짝 안심 모드로 들여보냈던 기분이에요. 마치 양치 끝났는데도 한 번 더 하려는 그 자존감 같은 거요.",
+    "present": "현재는 XVI. 탑. 재검사 통보는 건물이 갑자기 삐- 하고 삐걱거리는 느낌이죠. 일주일 동안 결과가 안 뜨니까 머릿속이 엘리베이터 정지처럼 갇혀버리는 거예요. 그래도 탑은 “정리하고 다시 세우는” 쪽이라, 지금은 불안을 쌓기보다 정보가 들어오길 기다리는 타이밍이에요.",
+    "future": "미래엔 III. 여황제. 결과가 나오면 그제야 몸 컨디션을 다시 보듬고, 필요한 관리로 리듬을 되찾는 흐름이에요. 탑이 무너져도 여황제가 잘 닦아놓은 기분, 따뜻하게 회복 쪽으로 가요.",
+    "closing": "하루하루는 길어도, 그 일주일은 ‘불안’이 아니라 ‘정확한 돌봄’으로 바뀌는 구간이 될 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 0,
+    "checks": {
+      "order": false,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

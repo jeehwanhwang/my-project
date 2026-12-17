@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-08",
+    "tags": [
+      "general"
+    ],
+    "worry": "친구 결혼식 축의금을 얼마 낼지 모르겠어요",
+    "cardIds": [
+      1,
+      3,
+      7
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 마법사 카드가 나왔네요. 결혼식 앞에서 축의금 액수도 “대충 감” 말고 뭔가 딱 정해지는 주문을 외우고 있었던 거죠. 신발 사이즈처럼 딱 맞는 숫자 찾으려다가 머리만 바빴을 듯해요.",
+    "present": "현재는 여황제예요. 여황제답게 마음이 따뜻하면 숫자도 은근히 넉넉해져요. 친구가 소중하다는 감정이 “저는 그냥 성의 있게!”로 번역될 타이밍이라, 부담만 조금 덜면 딱 좋아요.",
+    "future": "미래는 전차. 한 번 정하면 속도 붙는 카드라, 결국엔 결정을 하고 나서 마음이 훨씬 가벼워져요. 고민하던 시간이 실제로는 계좌이체 버튼 누르기 전의 과속방지턱이었던 걸로 끝날 수 있어요.",
+    "closing": "결국 축의금은 숫자보다 마음이 먼저 전달되니까, 편한 선에서 선택하면 오늘은 푹 쉬셔도 돼요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

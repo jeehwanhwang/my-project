@@ -34,7 +34,7 @@ async function runOne({ c, rep }: (typeof jobs)[number]) {
   const spread = c.cardIds.map((id: number) => DECK[id]);
   try {
     const reading = await generateReading({
-      worry: c.worry, spread, model: MODEL_ID, abortSignal: AbortSignal.timeout(60_000),
+      worry: c.worry, spread, model: MODEL_ID, abortSignal: AbortSignal.timeout(90_000),
     });
     const g = await grade(c, reading);
     await writeFile(path.join(outDir, "traces", `${c.id}_rep${rep}.json`), JSON.stringify({ case: c, reading, grade: g }, null, 2));
@@ -47,7 +47,7 @@ async function runOne({ c, rep }: (typeof jobs)[number]) {
   }
 }
 
-const CONCURRENCY = 6;
+const CONCURRENCY = Number(process.env.EVAL_CONCURRENCY ?? 3);
 for (let i = 0; i < jobs.length; i += CONCURRENCY) await Promise.all(jobs.slice(i, i + CONCURRENCY).map(runOne));
 
 const rows = (await readFile(resultsPath, "utf8")).trim().split("\n").map((l) => JSON.parse(l));

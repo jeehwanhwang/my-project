@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-30",
+    "tags": [
+      "general"
+    ],
+    "worry": "강아지 산책 시켜야 하는데 비가 와요",
+    "cardIds": [
+      1,
+      10,
+      3
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거엔 I. 마법사 카드처럼 “나만 안 하면 누가 해?” 모드였어요. 강아지 산책 준비도, 우산 챙기는 손도 꽤 능숙했죠.",
+    "present": "현재 X. 운명의 수레바퀴는 비 오는 하늘을 장난감처럼 굴려요. 일정은 잠깐 꼬여도, 방향만 잘 잡으면 결국 리듬이 돌아옵니다. 오늘은 비를 ‘상대’라기보다 ‘배경음’으로 두면 돼요.",
+    "future": "미래 III. 여황제는 다시 집 안의 분위기를 포근하게 만들어줘요. 젖은 건 얼른 타월로 토닥, 간식 한 입이면 산책도 성격이 바뀝니다. 비 와도 결국 사랑 받는 날로 바뀌는 흐름이에요.",
+    "closing": "그러니 오늘 비는 방해가 아니라 각본, 당신의 선택으로 산책이 귀여운 엔딩을 만들 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}
