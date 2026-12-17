@@ -166,6 +166,22 @@ describe("뽑기 처리 (인수 조건 3–6)", () => {
     expect(d.recordDraw).not.toHaveBeenCalled();
   });
 
+  test("공급자 콘텐츠 필터에 막히면 위기 안내로 처리하고 횟수에 넣지 않는다", async () => {
+    const filtered = new Error("The response was filtered due to the prompt triggering Azure OpenAI's content management policy.");
+    for (const thrown of [filtered, Object.assign(new Error("Failed after 3 attempts."), { lastError: filtered })]) {
+      const d = deps({
+        model: async () =>
+          new MockLanguageModelV4({
+            doGenerate: async () => {
+              throw thrown;
+            },
+          }),
+      });
+      expect(await interpret(base, d)).toEqual({ status: "crisis" });
+      expect(d.recordDraw).not.toHaveBeenCalled();
+    }
+  });
+
   test("형식이 어긋나거나 필드가 비면 error이다", async () => {
     for (const out of [{ nope: 1 }, { ...okOutput, future: " " }]) {
       const d = deps({ model: async () => readingModel(out) });

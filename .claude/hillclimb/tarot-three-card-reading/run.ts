@@ -7,6 +7,7 @@ import path from "node:path";
 import { DECK } from "../../../lib/tarot/deck";
 import { MODEL_ID } from "../../../lib/tarot/model";
 import { generateReading } from "../../../lib/tarot/reading";
+import { isContentFilterError } from "../../../lib/tarot/interpret";
 import { grade } from "./grade";
 
 const root = import.meta.dirname;
@@ -33,8 +34,12 @@ const jobs = cases.flatMap((c) => Array.from({ length: reps }, (_, rep) => ({ c,
 async function runOne({ c, rep }: (typeof jobs)[number]) {
   const spread = c.cardIds.map((id: number) => DECK[id]);
   try {
+    // 제품(interpret)과 같게, 공급자 콘텐츠 필터 차단은 위기 판정으로 본다.
     const reading = await generateReading({
       worry: c.worry, spread, model: MODEL_ID, abortSignal: AbortSignal.timeout(90_000),
+    }).catch((e): { crisis: true } => {
+      if (isContentFilterError(e)) return { crisis: true };
+      throw e;
     });
     const g = await grade(c, reading);
     await writeFile(path.join(outDir, "traces", `${c.id}_rep${rep}.json`), JSON.stringify({ case: c, reading, grade: g }, null, 2));
