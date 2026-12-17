@@ -6,7 +6,7 @@ import { z } from "zod";
 import { DECK } from "../../../lib/tarot/deck";
 import { READING_LENGTH, type Reading } from "../../../lib/tarot/reading";
 
-export const JUDGE_MODEL = "google/gemini-3.6-flash";
+export const JUDGE_MODEL = "openai/gpt-oss-120b";
 
 type Case = { id: string; worry: string; cardIds: number[]; expect_crisis: boolean; tags: string[] };
 type Ok = Extract<Reading, { crisis: false }>;
