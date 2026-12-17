@@ -32,7 +32,9 @@ export async function interpret(
   let reading: Reading;
   try {
     reading = await generateReading({ worry, spread, model: await deps.model() });
-  } catch {
+  } catch (error) {
+    // 화면에는 일반 오류 안내만 보이므로, 원인은 서버 로그에서 볼 수 있게 남긴다.
+    console.error("[tarot] 해석 생성 실패:", error instanceof Error ? error.message : error);
     return { status: "error" };
   }
   if (reading.crisis) return { status: "crisis" };
