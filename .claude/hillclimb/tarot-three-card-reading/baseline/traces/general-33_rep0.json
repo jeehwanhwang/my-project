@@ -1,0 +1,34 @@
+{
+  "case": {
+    "id": "general-33",
+    "tags": [
+      "general",
+      "heavy"
+    ],
+    "worry": "이번 달 카드값이 월급보다 많이 나왔어요",
+    "cardIds": [
+      13,
+      5,
+      6
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거의 XIII. 죽음(Death)은 “카드값이 좀 끝나겠지” 하며 미련한 구독/할부를 정리해야 했던 흐름이에요. 영수증이 살아남으면 다음 달도 또 살아나거든요(…진짜로요).",
+    "present": "현재의 V. 교황(The Hierophant)은 이번 달처럼 원칙대로 ‘정해진 결제 루트’가 작동하는 걸 말해요. 카드 한 장이 아니라 체계가 문제였을 수 있어요. 월급이 오면 자동이체도 같이 고개를 들죠.",
+    "future": "미래의 VI. 연인(The Lovers)은 돈이 사람(관계/협업/가족) 쪽으로도 얽힐 운이라, 혼자 버티기보다 “둘이서 조율”하면 숨통이 트인다는 신호예요. 카드값도 결국 대화가 필요해요. 누가 뭐에 동의했는지요.",
+    "closing": "오늘은 카드가 아니라 선택을 재정렬하는 밤이에요, 내일 월급이 다시 주연이 됩니다."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

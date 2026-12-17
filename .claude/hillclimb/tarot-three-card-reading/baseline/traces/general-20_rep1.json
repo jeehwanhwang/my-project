@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-20",
+    "tags": [
+      "general"
+    ],
+    "worry": "오늘 지하철에서 내려야 할 역을 지나쳤어요",
+    "cardIds": [
+      20,
+      4,
+      8
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거의 심판(Judgement)은 “이미지 한번 잘못 저장된 날” 같은 느낌이에요. 오늘 아침, 지하철에서 내려야 할 역을 지나치면서 제법 크게 ‘앗’ 하고 반응했을 거예요. 뇌가 자동으로 되감기 버튼 눌렀죠.",
+    "present": "현재의 황제(Emperor)는 지금의 당신이 질서 담당이 되는 구도예요. 다음엔 내가 승차권/노선도/환승을 통제한다, 이런 마음으로 역 확인을 딱딱 재정렬하면 됩니다. 이미 지나친 건 사라져도, 통제감은 남아 있어요.",
+    "future": "미래의 힘(Strength)은 의외로 조용히 해결되는 흐름이에요. 역은 결국 제자리로 돌아오는 대신, 당신이 더 단단하게 ‘다음부터는 안 헷갈리게’ 손을 쓰게 되겠죠. 오늘의 실수는 나중에 ‘그때 내가 체크했지’ 기억 카드로 저장돼요.",
+    "closing": "지나친 역은 서프라이즈고, 당신의 복귀 능력은 생각보다 강하실 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

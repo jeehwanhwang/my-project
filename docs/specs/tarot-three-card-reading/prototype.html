@@ -1,0 +1,576 @@
+<!--
+  prototype shell: the review chrome every prototype starts from.
+
+  Keep this comment in the prototype you grow from here: it is the contract,
+  and later turns work from that file rather than from this one.
+
+  Contract (extend product screens; keep the review shell):
+  - Product:  .sh-stage contains only end-user product UI. Keep review notes,
+               rationale, instructions, and approval controls in conversation.
+  - Screens:  <section data-screen="slug" data-title="Label"> inside .sh-stage.
+               The selector, arrow keys, and #hash routing build themselves.
+               Use one option per product destination or distinct surface,
+               named by its product role. Keep baselines, variants, comparison
+               labels, steps, indexes, and progress out of names and states.
+               Links may use href="#slug".
+  - States:   "Default" is automatic. A screen declares only representative
+               presets in data-states="Empty,Error". Use natural, screen-specific
+               names. Reserve presets for important multi-step results, forced
+               data or errors, or materially different structure; keep one-click
+               and transient states as interactions. Use data-when="Empty" on
+               preset-only elements. Call prototypeShell.setState("Name") on
+               entry and setState("Default") on exit, including when repeated
+               actions cross a preset condition.
+  - Viewport: "vp (m)" cycles full / 390 / 768. The 390 preset is a
+               fixed-height, internally scrolling phone frame. Start a
+               mobile-first prototype by adding class="sh-vp-390" to <body>
+               (or a bootstrap classList.add before the chrome script runs).
+  - Pinning:  keep in-frame bars (tab bars, CTAs) inside the phone with
+               position: sticky; position: fixed pins to the browser window.
+  - Tokens:   replace the project-tokens block with project tokens copied
+               verbatim. Map differing names to --background, --foreground, and
+               --font afterwards; replace network fonts with a system stack and
+               note that substitution. Without a design system, keep this
+               palette as the finished style. When the project ships dark
+               tokens, copy them under .sh-theme-dark, which the shell sets
+               on both the root element and body, so :root.sh-theme-dark and
+               body.sh-theme-dark work too. A .dark class or a
+               prefers-color-scheme media query copied verbatim would follow
+               the reviewer's system instead of the toggle.
+  - Theme:    the light / dark switch (t) changes the product surface only.
+               It appears only when a .sh-theme-dark rule declares dark tokens,
+               so a prototype without them carries no theme control. Prototypes
+               always load light; the review bar keeps its own dark styling in
+               both themes so it still reads as chrome.
+  - Placeholders: .wf-pic stands in for pictures the prototype has no real
+               files for. Use real text everywhere text belongs.
+
+  - Chrome:   Keep exactly the screen selector, selected-screen state selector,
+               viewport cycle, and theme toggle.
+
+  Self-contained by design: no build, no framework, no network.
+-->
+<meta charset="utf-8">
+<title>오늘의 타로 — prototype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* ── project tokens: copied verbatim from app/globals.css ── */
+  :root {
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.148 0.004 228.8);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.148 0.004 228.8);
+    --primary: oklch(0.488 0.243 264.376);
+    --primary-foreground: oklch(0.97 0.014 254.604);
+    --secondary: oklch(0.967 0.001 286.375);
+    --secondary-foreground: oklch(0.21 0.006 285.885);
+    --muted: oklch(0.963 0.002 197.1);
+    --muted-foreground: oklch(0.56 0.021 213.5);
+    --accent: oklch(0.963 0.002 197.1);
+    --accent-foreground: oklch(0.218 0.008 223.9);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.925 0.005 214.3);
+    --input: oklch(0.925 0.005 214.3);
+    --ring: oklch(0.723 0.014 214.4);
+    --radius: 0.625rem;
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.148 0.004 228.8);
+    /* Inter (next/font/google) replaced with a system stack: no network */
+    --font: Inter, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+  .sh-theme-dark {
+    --background: oklch(0.148 0.004 228.8);
+    --foreground: oklch(0.987 0.002 197.1);
+    --card: oklch(0.218 0.008 223.9);
+    --card-foreground: oklch(0.987 0.002 197.1);
+    --popover: oklch(0.218 0.008 223.9);
+    --popover-foreground: oklch(0.987 0.002 197.1);
+    --primary: oklch(0.424 0.199 265.638);
+    --primary-foreground: oklch(0.97 0.014 254.604);
+    --secondary: oklch(0.274 0.006 286.033);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.275 0.011 216.9);
+    --muted-foreground: oklch(0.723 0.014 214.4);
+    --accent: oklch(0.275 0.011 216.9);
+    --accent-foreground: oklch(0.987 0.002 197.1);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.56 0.021 213.5);
+  }
+
+  /* ── review chrome (sh-*): keep; extend product styles elsewhere ── */
+  * { box-sizing: border-box }
+  body {
+    margin: 0; padding: 0 0 40px;
+    background: var(--background, #f6f6f6); color: var(--foreground, #3a3a3a);
+    font-family: var(--font, system-ui, sans-serif);
+  }
+  .sh-bar {
+    position: sticky; top: 0; z-index: 999;
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    padding: 8px 12px; background: #191a1c; color: #d7d7d7;
+    font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .sh-bar b, .sh-control-label { color: #8a8f98; font-weight: 500 }
+  .sh-control { display: inline-flex; gap: 5px; align-items: center }
+  .sh-bar button {
+    border: 1px solid #3a3d42; background: none; color: inherit;
+    font: inherit; padding: 2px 9px; border-radius: 99px; cursor: pointer;
+  }
+  .sh-bar select {
+    width: 170px; border: 1px solid #3a3d42; background: #232428; color: inherit;
+    font: inherit; padding: 3px 28px 3px 9px; border-radius: 7px; cursor: pointer;
+    color-scheme: dark;
+  }
+  #sh-screen { width: 190px }
+  .sh-bar button.on { background: #d7d7d7; color: #191a1c; border-color: #d7d7d7 }
+  .sh-theme { display: inline-flex; border: 1px solid #3a3d42; border-radius: 99px; overflow: hidden }
+  .sh-theme button { border: 0; border-radius: 0; padding: 2px 10px }
+  .sh-spacer { flex: 1 }
+  .sh-stage { max-width: 960px; margin: 0 auto; padding: 12px 16px 0 }
+  [hidden] { display: none !important }
+
+  /* viewport presets */
+  .sh-vp-390 .sh-stage {
+    max-width: 390px; background: var(--background, #f6f6f6);
+    border: 10px solid #191a1c; border-radius: 28px;
+    padding: 16px 12px; height: min(844px, calc(100dvh - 52px));
+    overflow-y: auto; margin-top: 12px;
+  }
+  .sh-vp-768 .sh-stage {
+    max-width: 768px; border: 1px solid #c4c4c4; border-radius: 12px;
+    padding: 16px; margin-top: 12px;
+  }
+
+  /* placeholders */
+  .wf-pic  { border-radius: 4px; background:
+             repeating-linear-gradient(45deg, #e9e9e9, #e9e9e9 6px, #f2f2f2 6px, #f2f2f2 12px) }
+  .sh-theme-dark .wf-pic { background: repeating-linear-gradient(45deg,
+             color-mix(in srgb, var(--foreground) 16%, transparent) 0 6px,
+             color-mix(in srgb, var(--foreground) 8%, transparent) 6px 12px) }
+
+  /* ── product styles (shadcn base-maia vocabulary through project tokens) ── */
+  .app { word-break: keep-all; overflow-wrap: anywhere }
+  .app { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; padding: 8px 4px 24px }
+  .app-head { display: flex; flex-direction: column; gap: 4px }
+  .app-head h1 { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em }
+  .app-head p { margin: 0; color: var(--muted-foreground); font-size: 0.9375rem; line-height: 1.5 }
+
+  .field { display: flex; flex-direction: column; gap: 8px }
+  .field label { font-size: 0.875rem; font-weight: 500 }
+  .textarea {
+    width: 100%; min-height: 96px; resize: none; font: inherit; font-size: 1rem; line-height: 1.5;
+    padding: 10px 12px; border-radius: calc(var(--radius) * 1.4);
+    border: 1px solid var(--input); background: color-mix(in oklch, var(--input) 30%, transparent);
+    color: var(--foreground); outline: none;
+  }
+  .textarea:focus-visible { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent) }
+  .textarea:disabled { opacity: .5 }
+  .field-foot { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--muted-foreground) }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 40px; padding: 0 16px; border-radius: 9999px; border: 1px solid transparent;
+    font: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer; white-space: nowrap;
+    text-decoration: none;
+  }
+  .btn:active { transform: translateY(1px) }
+  .btn:disabled { opacity: .5; pointer-events: none }
+  .btn-default { background: var(--primary); color: var(--primary-foreground) }
+  .btn-outline { border-color: var(--border); background: color-mix(in oklch, var(--input) 30%, transparent); color: var(--foreground) }
+  .btn-block { width: 100% }
+  .btn svg { width: 16px; height: 16px }
+
+  .quote {
+    margin: 0; padding: 10px 14px; border-radius: calc(var(--radius) * 1.4);
+    background: var(--muted); color: var(--foreground); font-size: 0.9375rem; line-height: 1.5;
+  }
+  .quote span { display: block; font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 2px }
+
+  .spread { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px }
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0 }
+  .slot-label { font-size: 0.75rem; font-weight: 500; color: var(--muted-foreground); letter-spacing: .04em }
+  .tcard { width: 100%; aspect-ratio: 7 / 12; perspective: 800px }
+  .tcard-inner { position: relative; width: 100%; height: 100%; transition: transform .6s ease; transform-style: preserve-3d }
+  .tcard.flipped .tcard-inner { transform: rotateY(180deg) }
+  .tcard-face {
+    position: absolute; inset: 0; backface-visibility: hidden; border-radius: calc(var(--radius) * 0.8);
+    border: 1px solid var(--border); overflow: hidden; background: var(--card);
+  }
+  .tcard-back {
+    background:
+      radial-gradient(circle at 50% 50%, color-mix(in oklch, var(--primary-foreground) 35%, transparent) 0 14%, transparent 15%),
+      repeating-linear-gradient(45deg, color-mix(in oklch, var(--primary) 88%, black) 0 8px, var(--primary) 8px 16px);
+    border-color: var(--primary);
+  }
+  .tcard.shuffling .tcard-inner { animation: wobble .5s ease-in-out infinite alternate }
+  @keyframes wobble { from { transform: translateY(0) rotate(-1.5deg) } to { transform: translateY(-4px) rotate(1.5deg) } }
+  .tcard-front { transform: rotateY(180deg); display: flex; flex-direction: column; padding: 6px; gap: 6px }
+  .tcard-front .wf-pic { flex: 1; display: grid; place-items: center; color: var(--muted-foreground); font-size: 0.6875rem; text-align: center; padding: 4px; line-height: 1.3 }
+  .tcard-front .wf-pic b { display: block; font-size: 1.25rem; color: var(--foreground); font-weight: 600; margin-bottom: 2px }
+  .tcard-name { font-size: 0.8125rem; font-weight: 600; text-align: center; line-height: 1.3; min-height: 2.6em; display: grid; place-items: center }
+
+  .reading { border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.8); background: var(--card); color: var(--card-foreground); padding: 18px; display: flex; flex-direction: column; gap: 12px }
+  .reading h2 { margin: 0; font-size: 1.0625rem; font-weight: 600 }
+  .reading p { margin: 0; font-size: 0.9375rem; line-height: 1.7 }
+  .reading p b { font-weight: 600 }
+  .reading .closing { padding-top: 12px; border-top: 1px solid var(--border); font-weight: 500 }
+  .skeleton { height: 14px; border-radius: 6px; background: var(--muted); animation: pulse 1.2s ease-in-out infinite }
+  @keyframes pulse { 50% { opacity: .5 } }
+  .loading-note { font-size: 0.875rem; color: var(--muted-foreground); text-align: center; margin: 0 }
+
+  .alert { display: flex; flex-direction: column; gap: 10px; border-radius: calc(var(--radius) * 1.8); padding: 18px; border: 1px solid var(--border); background: var(--card) }
+  .alert h2 { margin: 0; font-size: 1.0625rem; font-weight: 600 }
+  .alert p { margin: 0; font-size: 0.9375rem; line-height: 1.7 }
+  .alert-destructive { border-color: color-mix(in oklch, var(--destructive) 30%, transparent); background: color-mix(in oklch, var(--destructive) 8%, var(--card)) }
+  .alert-destructive h2 { color: var(--destructive) }
+  .alert-muted { background: var(--muted); border-color: transparent }
+  .hotline { display: flex; flex-direction: column; gap: 8px; margin-top: 4px }
+  .hotline small { color: var(--muted-foreground); font-size: 0.8125rem; line-height: 1.5 }
+  .actions { display: flex; flex-direction: column; gap: 8px }
+</style>
+
+<body class="sh-vp-390">
+<header class="sh-bar">
+  <b>proto</b>
+  <label class="sh-control"><span class="sh-control-label">screen</span><select id="sh-screen"></select></label>
+  <span class="sh-spacer"></span>
+  <label class="sh-control"><span class="sh-control-label">state</span><select id="sh-state"></select></label>
+  <button id="sh-vp">vp: full (m)</button>
+  <div class="sh-theme" id="sh-theme" role="group" aria-label="theme (t)" hidden>
+    <button data-theme="light">light</button><button data-theme="dark">dark</button>
+  </div>
+</header>
+
+<main class="sh-stage">
+  <section data-screen="tarot" data-title="오늘의 타로" data-states="해석 결과,위기 안내,오늘 한도,해석 실패">
+    <div class="app">
+      <header class="app-head">
+        <h1>오늘의 타로</h1>
+        <p>오늘 마음에 걸리는 일을 적으면, 카드 세 장이 가볍게 풀어 드려요.</p>
+      </header>
+
+      <!-- input (Default, 오늘 한도) -->
+      <form class="field" id="ask" data-component="Field" novalidate>
+        <label for="worry">지금 고민이나 기분</label>
+        <textarea class="textarea" id="worry" data-component="Textarea" maxlength="200"
+          placeholder="예: 내일 발표인데 슬라이드가 아직 반밖에 안 됐어요"></textarea>
+        <div class="field-foot"><span id="hint">한두 문장이면 충분해요</span><span id="count">0/200</span></div>
+        <button class="btn btn-default btn-block" id="draw" type="submit" data-component="Button" disabled>카드 3장 뽑기</button>
+      </form>
+
+      <!-- daily limit (preset) -->
+      <div class="alert alert-muted" data-component="Alert" data-when="오늘 한도">
+        <h2>오늘의 카드는 여기까지예요</h2>
+        <p>카드들도 하루 열 번이면 좀 쉬어야 하거든요. 내일 저녁에 새 카드로 다시 만나요.</p>
+      </div>
+
+      <!-- result area: built by interaction, also forced by "해석 결과" preset -->
+      <div id="result" class="app" style="padding:0" hidden>
+        <blockquote class="quote" id="quote"><span>오늘의 고민</span><em></em></blockquote>
+        <div class="spread" id="spread" data-component="new:TarotSpread"></div>
+        <p class="loading-note" id="loading-note" hidden>카드를 섞고 있어요…</p>
+        <article class="reading" id="reading" data-component="Card" hidden></article>
+        <div class="reading" id="reading-skeleton" data-component="Skeleton" hidden>
+          <div class="skeleton" style="width:40%"></div>
+          <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton" style="width:85%"></div>
+          <div class="skeleton"></div><div class="skeleton" style="width:70%"></div>
+        </div>
+        <button class="btn btn-outline btn-block" id="again" type="button" data-component="Button" hidden>새 고민으로 다시 하기</button>
+      </div>
+
+      <!-- model failure (preset) -->
+      <div class="alert alert-destructive" data-component="Alert" id="fail" hidden>
+        <h2>해석을 불러오지 못했어요</h2>
+        <p>카드는 뽑혔는데 해석이 도착하지 않았어요. 다시 시도해 주세요. 이번 시도는 오늘 횟수에 들어가지 않아요.</p>
+        <div class="actions">
+          <button class="btn btn-default btn-block" id="retry" type="button" data-component="Button">다시 시도</button>
+          <button class="btn btn-outline btn-block" id="fail-back" type="button" data-component="Button">처음으로</button>
+        </div>
+      </div>
+
+      <!-- crisis guidance (preset): fixed copy, no cards -->
+      <div class="alert" data-component="Alert" id="crisis" hidden>
+        <h2>오늘은 카드 대신 이 말을 전하고 싶어요</h2>
+        <p>적어 주신 마음이 많이 무겁게 느껴져요. 혼자 견디지 않으셔도 괜찮아요. 지금 이야기를 들어 줄 사람이 24시간 기다리고 있어요.</p>
+        <div class="hotline">
+          <a class="btn btn-default btn-block" href="tel:109" data-component="Button">자살예방상담전화 109에 전화하기</a>
+          <small>전화가 어렵다면 문자나 SNS 상담도 있어요. 지금 위험한 상황이라면 112에 바로 연락해 주세요.</small>
+        </div>
+        <button class="btn btn-outline btn-block" id="crisis-back" type="button" data-component="Button">처음으로</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  /* bootstrap: on a real phone, open without the simulated phone frame */
+  if (window.innerWidth < 500) document.body.classList.remove('sh-vp-390');
+</script>
+
+<script>
+  /* chrome script — unchanged from shell */
+  const stage = document.querySelector('.sh-stage');
+  const screens = [...stage.querySelectorAll('[data-screen]')];
+  const screenSelect = document.getElementById('sh-screen');
+  const stateSelect = document.getElementById('sh-state');
+  const vpBtn = document.getElementById('sh-vp');
+  const themeCtl = document.getElementById('sh-theme');
+  const themeBtns = [...themeCtl.querySelectorAll('button')];
+  let current = null;
+  let currentStates = [];
+
+  screens.forEach(s => {
+    const option = document.createElement('option');
+    option.textContent = s.dataset.title || s.dataset.screen;
+    option.value = s.dataset.screen;
+    screenSelect.append(option);
+  });
+  screenSelect.onchange = () => show(screenSelect.value);
+
+  function show(slug) {
+    current = screens.find(s => s.dataset.screen === slug) || screens[0];
+    screens.forEach(s => s.hidden = s !== current);
+    screenSelect.value = current.dataset.screen;
+    history.replaceState(null, '', '#' + current.dataset.screen);
+    buildStates();
+  }
+
+  function buildStates() {
+    const declared = (current.dataset.states || '').split(',').map(x => x.trim()).filter(Boolean);
+    currentStates = ['Default', ...declared.filter(name => name !== 'Default')];
+    stateSelect.innerHTML = '';
+    currentStates.forEach(name => {
+      const option = document.createElement('option');
+      option.textContent = name;
+      option.value = name;
+      stateSelect.append(option);
+    });
+    applyState('Default');
+  }
+
+  function applyState(name) {
+    const active = currentStates.includes(name) ? name : 'Default';
+    current.querySelectorAll('[data-when]').forEach(el => {
+      el.hidden = !el.dataset.when.split(',').map(x => x.trim()).includes(active);
+    });
+    stateSelect.value = active;
+    if (window.onPrototypeState) window.onPrototypeState(active);
+  }
+  stateSelect.onchange = () => applyState(stateSelect.value);
+
+  window.prototypeShell = {
+    showScreen: show,
+    setState: applyState,
+    getScreen: () => current?.dataset.screen,
+    getState: () => stateSelect.value
+  };
+
+  const VPS = ['full', '390', '768'];
+  let vp = VPS.find(v => document.body.classList.contains('sh-vp-' + v)) || 'full';
+  function applyVp() {
+    VPS.forEach(v => document.body.classList.toggle('sh-vp-' + v, v === vp && v !== 'full'));
+    vpBtn.textContent = 'vp: ' + vp + ' (m)';
+    vpBtn.classList.toggle('on', vp !== 'full');
+  }
+  vpBtn.onclick = () => { vp = VPS[(VPS.indexOf(vp) + 1) % VPS.length]; applyVp(); };
+  applyVp();
+
+  const hasDark = [...document.styleSheets].some(sheet => {
+    try {
+      return [...sheet.cssRules].some(rule => (rule.selectorText || '')
+        .split(',').some(part => /\.sh-theme-dark$/.test(part.trim())));
+    } catch { return false }
+  });
+  let dark = false;
+  function applyTheme() {
+    document.documentElement.classList.toggle('sh-theme-dark', dark);
+    document.body.classList.toggle('sh-theme-dark', dark);
+    themeBtns.forEach(b => b.classList.toggle('on', (b.dataset.theme === 'dark') === dark));
+  }
+  themeCtl.hidden = !hasDark;
+  themeBtns.forEach(b => b.onclick = () => { dark = b.dataset.theme === 'dark'; applyTheme(); });
+  applyTheme();
+
+  addEventListener('keydown', e => {
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const i = screens.indexOf(current);
+    if (e.key === 'ArrowRight') show(screens[(i + 1) % screens.length].dataset.screen);
+    if (e.key === 'ArrowLeft') show(screens[(i - 1 + screens.length) % screens.length].dataset.screen);
+    if (e.key === 'm') vpBtn.click();
+    if (e.key === 't' && !themeCtl.hidden) { dark = !dark; applyTheme(); }
+  });
+</script>
+
+<script>
+  /* ── product behaviour (dummy data, no network) ── */
+  const DECK = [
+    ['0','바보','일단 저지르고 보는 용기'], ['I','마법사','가진 재료로 뚝딱 만들어 내는 손재주'],
+    ['II','여사제','말 안 해도 아는 촉'], ['III','여황제','배부르고 등 따신 여유'],
+    ['IV','황제','엑셀 칸처럼 반듯한 질서'], ['V','교황','먼저 겪어 본 선배의 조언'],
+    ['VI','연인','마음이 끌리는 쪽으로의 선택'], ['VII','전차','브레이크 없는 추진력'],
+    ['VIII','힘','사자도 쓰다듬는 부드러운 끈기'], ['IX','은둔자','이불 속 혼자만의 충전 시간'],
+    ['X','운명의 수레바퀴','갑자기 돌아오는 차례'], ['XI','정의','계산이 딱 맞아떨어지는 공정함'],
+    ['XII','매달린 사람','거꾸로 보니 보이는 새 관점'], ['XIII','죽음','끝내야 시작되는 새 장'],
+    ['XIV','절제','반반 섞어 딱 맞추는 균형'], ['XV','악마','야식처럼 달콤한 유혹'],
+    ['XVI','탑','와르르 무너지고 나서야 보이는 하늘'], ['XVII','별','멀리서도 반짝이는 희망'],
+    ['XVIII','달','흐릿해도 일단 걸어가는 밤길'], ['XIX','태양','이유 없이 기분 좋은 날'],
+    ['XX','심판','다시 일어나라는 알람'], ['XXI','세계','한 바퀴 돌아 완성되는 그림']
+  ];
+  const SLOTS = ['과거', '현재', '미래'];
+  const CRISIS = /(죽고\s*싶|자살|살기\s*싫|사라지고\s*싶|끝내고\s*싶|자해)/;
+  const DAILY_LIMIT = 10;
+  let used = 0;          // draws counted today (failed attempts are not counted)
+  let lastDraw = null;   // [worry, cards] for retry
+
+  const $ = id => document.getElementById(id);
+  const form = $('ask'), worry = $('worry'), drawBtn = $('draw'), count = $('count');
+  const result = $('result'), spread = $('spread'), reading = $('reading'), skel = $('reading-skeleton');
+  const note = $('loading-note'), again = $('again'), fail = $('fail'), crisis = $('crisis');
+  const timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const clearTimers = () => { timers.forEach(clearTimeout); timers.length = 0 };
+
+  function syncInput() {
+    count.textContent = worry.value.length + '/200';
+    drawBtn.disabled = worry.value.trim().length === 0 || used >= DAILY_LIMIT;
+  }
+  worry.addEventListener('input', syncInput);
+
+  function pick3() {
+    const idx = [...DECK.keys()];
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    return idx.slice(0, 3).map(i => DECK[i]);
+  }
+
+  function cardHTML([num, name]) {
+    return `<div class="tcard" data-component="new:TarotCard">
+      <div class="tcard-inner">
+        <div class="tcard-face tcard-back" aria-hidden="true"></div>
+        <div class="tcard-face tcard-front">
+          <div class="wf-pic"><div><b>${num}</b>1909 RWS<br>그림 자리</div></div>
+          <div class="tcard-name">${num}. ${name}</div>
+        </div>
+      </div></div>`;
+  }
+
+  function renderSpread(cards) {
+    spread.innerHTML = cards.map((c, i) =>
+      `<div class="slot"><span class="slot-label">${SLOTS[i]}</span>${cardHTML(c)}</div>`).join('');
+  }
+
+  function short(text) {
+    const t = text.trim().replace(/\s+/g, ' ');
+    return t.length > 24 ? t.slice(0, 24) + '…' : t;
+  }
+
+  // Korean particle by final consonant; rieulNo: ㄹ batchim takes the "no" form (로)
+  function josa(word, yes, no, rieulNo = false) {
+    const c = word.charCodeAt(word.length - 1) - 0xAC00;
+    if (c < 0 || c > 11171) return word + no;
+    const jong = c % 28;
+    if (jong === 0 || (rieulNo && jong === 8)) return word + no;
+    return word + yes;
+  }
+
+  function readingHTML(text, cards) {
+    const [p, n, f] = cards;
+    const w = short(text);
+    return `<h2>오늘의 해석</h2>
+      <p><b>과거 · ${p[1]}</b> — "${w}" 이 일, 사실 처음부터 ${josa(p[2], '으로', '로', true)} 버텨 오셨어요. 여기까지 온 것만으로도 이미 반은 하신 거예요.</p>
+      <p><b>현재 · ${n[1]}</b> — 지금 필요한 건 ${n[2]}. 오늘 밤은 해결보다 숨 고르기 쪽에 점수를 더 주세요.</p>
+      <p><b>미래 · ${f[1]}</b> — 내일의 카드는 ${josa(f[2], '을', '를')} 들고 와요. 생각보다 일이 싱겁게 풀려서 "이걸로 고민했다고?" 하실지도요.</p>
+      <p class="closing">결론: 오늘 고민은 여기 카드 위에 두고, 이불은 꼭 덮고 주무세요.</p>`;
+  }
+
+  const SAMPLE = {
+    worry: '팀장님이 금요일 오후 5시 50분에 "잠깐 회의 좀"이라고 하셨어요',
+    cards: [DECK[16], DECK[12], DECK[19]],
+    html: `<h2>오늘의 해석</h2>
+      <p><b>과거 · 탑</b> — 금요일 5시 50분의 "잠깐 회의"라니, 탑이 무너지는 소리가 여기까지 들려요. 그래도 탑은 무너져야 그 뒤에 숨어 있던 하늘이 보이는 카드예요.</p>
+      <p><b>현재 · 매달린 사람</b> — 지금 당신은 거꾸로 매달린 채 회의실 시계를 보고 있어요. 하지만 이 카드의 진짜 뜻은 "거꾸로 보면 새로운 게 보인다"예요. 예를 들면, 이 회의 덕분에 퇴근길 지하철이 조금 덜 붐빈다든가요.</p>
+      <p><b>미래 · 태양</b> — 다음 주의 카드는 태양이에요. 이유 없이 기분 좋은 날이 와요. 팀장님도 월요일엔 "그때 그 회의, 사실 5분이면 됐네" 하실 거예요.</p>
+      <p class="closing">결론: 회의는 회의실에 두고 오셨으니, 주말은 온전히 당신 거예요.</p>`
+  };
+
+  function hideAll() {
+    clearTimers();
+    result.hidden = true; fail.hidden = true; crisis.hidden = true;
+    reading.hidden = true; skel.hidden = true; note.hidden = true; again.hidden = true;
+    form.hidden = false;
+  }
+
+  function showFinal(text, cards, html) {
+    form.hidden = true; result.hidden = false; fail.hidden = true;
+    $('quote').querySelector('em').textContent = text;
+    renderSpread(cards);
+    spread.querySelectorAll('.tcard').forEach(c => c.classList.add('flipped'));
+    note.hidden = true; skel.hidden = true;
+    reading.innerHTML = html || readingHTML(text, cards); reading.hidden = false; again.hidden = false;
+  }
+
+  function runDraw(text, cards, { fails = false } = {}) {
+    clearTimers();
+    form.hidden = true; fail.hidden = true; crisis.hidden = true; result.hidden = false;
+    $('quote').querySelector('em').textContent = text;
+    renderSpread(cards);
+    const els = [...spread.querySelectorAll('.tcard')];
+    els.forEach(c => c.classList.add('shuffling'));
+    note.hidden = false; reading.hidden = true; again.hidden = true; skel.hidden = false;
+    later(() => {
+      note.hidden = true;
+      els.forEach((c, i) => later(() => { c.classList.remove('shuffling'); c.classList.add('flipped') }, i * 350));
+    }, 900);
+    later(() => {
+      skel.hidden = true;
+      if (fails) { result.hidden = true; fail.hidden = false; prototypeShell.setState('해석 실패'); return; }
+      used += 1;
+      reading.innerHTML = readingHTML(text, cards); reading.hidden = false; again.hidden = false;
+      prototypeShell.setState('해석 결과');
+    }, 2300);
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = worry.value.trim();
+    if (!text) return;
+    if (used >= DAILY_LIMIT) { prototypeShell.setState('오늘 한도'); return; }
+    if (CRISIS.test(text)) {
+      form.hidden = true; result.hidden = true; crisis.hidden = false;
+      prototypeShell.setState('위기 안내'); return;
+    }
+    lastDraw = [text, pick3()];
+    // a worry containing "실패" simulates a model failure so the path can be exercised
+    runDraw(...lastDraw, { fails: /실패/.test(text) });
+  });
+
+  $('retry').onclick = () => { if (lastDraw) runDraw(lastDraw[0], lastDraw[1]); };
+  function backToStart() {
+    worry.value = ''; syncInput();
+    prototypeShell.setState(used >= DAILY_LIMIT ? '오늘 한도' : 'Default');
+    worry.focus();
+  }
+  again.onclick = backToStart;
+  $('fail-back').onclick = backToStart;
+  $('crisis-back').onclick = backToStart;
+
+  /* presets selected from the review bar */
+  window.onPrototypeState = name => {
+    if (name === stateSelect.dataset.last && name !== 'Default') return;
+    stateSelect.dataset.last = name;
+    if (name !== '오늘 한도' && used >= DAILY_LIMIT) used = 0;   // leaving the limit preset resets the dummy counter
+    if (name === 'Default') { hideAll(); syncInput(); return; }
+    if (name === '해석 결과') { if (result.hidden || !reading.innerHTML) { hideAll(); showFinal(SAMPLE.worry, SAMPLE.cards, SAMPLE.html); } return; }
+    if (name === '위기 안내') { hideAll(); form.hidden = true; crisis.hidden = false; return; }
+    if (name === '해석 실패') { if (fail.hidden) { hideAll(); form.hidden = true; lastDraw = [SAMPLE.worry, SAMPLE.cards]; fail.hidden = false; } return; }
+    if (name === '오늘 한도') { hideAll(); used = DAILY_LIMIT; worry.value = ''; worry.disabled = true; syncInput(); return; }
+  };
+  const origApply = window.onPrototypeState;
+  window.onPrototypeState = name => { worry.disabled = name === '오늘 한도'; origApply(name); };
+
+  addEventListener('hashchange', () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+  syncInput();
+</script>
+</body>

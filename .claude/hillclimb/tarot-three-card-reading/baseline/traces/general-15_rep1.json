@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-15",
+    "tags": [
+      "general"
+    ],
+    "worry": "퇴근하고 뭘 해야 알찬 저녁일지 모르겠어요",
+    "cardIds": [
+      13,
+      7,
+      2
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거의 XIII. 죽음 카드는 “어제의 나”가 슬쩍 끝내고 새로 켜지는 느낌이에요. 퇴근 후에 뭘 해야 할지 망설이던 모드가 그냥 한 번 털리고, 대신 알찬 저녁을 찾을 용기가 올라오는 거죠.",
+    "present": "현재의 VII. 전차는 딱 지금 “결정만 하면 달립니다”예요. 메뉴를 고민하다가도 한 끼를 향해 손이 가는 타입! 집에 오자마자 장보기/간단 조리 루틴 정해두면, 저녁이 ‘출발’해버려요. 생각보다 빨리 알차집니다.",
+    "future": "미래의 II. 여사제는 저녁 끝나고 조용히 ‘내 취향’에서 답을 꺼내는 카드예요. 거창한 계획보다, 오늘은 뭘 먹고 뭘 쉬면 내 에너지가 회복되는지 느낌이 딱 오겠어요. 내면이 레시피를 쥐고 있는 거죠.",
+    "closing": "결국 알찬 저녁은 거창함이 아니라, 지금의 선택에 바로 붙는 거예요. 오늘은 편하게 하나 정해서 시작해보세요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

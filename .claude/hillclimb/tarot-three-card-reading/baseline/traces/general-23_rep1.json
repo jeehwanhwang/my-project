@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-23",
+    "tags": [
+      "general"
+    ],
+    "worry": "전 애인 SNS를 또 들어가 봤어요",
+    "cardIds": [
+      18,
+      17,
+      4
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거의 XVIII 달 카드는 “그날의 찜찜함이 왜 이렇게 자꾸 자동재생이지?” 같은 SNS의 야옹한 그림자를 말해요. 없던 상상까지 불러오고, 확인할수록 더 흐릿해지는 그 감정이었겠죠.",
+    "present": "현재의 XVII 별은 뜻밖에도 지금 당신 손에 ‘희망 버튼’이 있다는 신호예요. 전 애인 피드가 로딩될 때 마음도 같이 로딩되는 느낌이지만, 별처럼 조용히 방향을 다시 잡아줘요. 오늘은 비교보다 “내가 원하는 관계의 톤”을 찾는 날에 가까워요.",
+    "future": "미래의 IV 황제는 SNS를 닫고도 일상이 굳게 돌아가는 모드예요. 누굴 설득하려는 게 아니라, 내 시간표를 내가 통제하는 쪽으로요. 고개를 들면, 당신이 감정의 직원도 아니고 알림의 노예도 아니게 됩니다.",
+    "closing": "오늘의 한 번, 내 마음의 주도권은 당신 거예요. 내일은 더 편한 화면으로 넘어가요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

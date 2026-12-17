@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-23",
+    "tags": [
+      "general"
+    ],
+    "worry": "전 애인 SNS를 또 들어가 봤어요",
+    "cardIds": [
+      18,
+      17,
+      4
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 뜬 달, XVIII. 달은 전 애인 SNS에 밤처럼 몰래 손 대던 그 느낌이에요. 무엇을 확인해도 확실한 답은 없는 ‘찔끔찔끔’의 정서, 새벽에 새로 고침만 더 하는 그 감정이랑 찰떡이죠.",
+    "present": "현재의 XVII. 별은 지금의 마음이 생각보다 반짝인다는 신호예요. 궁금해서 들어갔는데도, 결국은 ‘내가 뭘 원하지?’ 같은 질문으로 마음이 정리되는 흐름이에요. 마치 광고창 닫으면 시원해지는 느낌 같은 거요.",
+    "future": "미래의 IV. 황제는 내 페이스로 판을 다시 잡는 카드예요. 전 애인 게시물 보느라 흔들렸던 기준이 ‘나’로 돌아오고, 알고리즘이 아무리 유혹해도 “오늘은 여기까지만” 하고 스스로 선 긋게 됩니다. 침대에서 폰 잡는 손도 주도권을 되찾겠네요.",
+    "closing": "지금은 SNS가 아니라 당신 마음의 방향을 고르는 타이밍이라, 천천히 더 안정적인 쪽으로 정렬될 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

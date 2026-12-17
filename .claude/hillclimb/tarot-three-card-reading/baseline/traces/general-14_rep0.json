@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-14",
+    "tags": [
+      "general"
+    ],
+    "worry": "코딩 테스트를 앞두고 있는데 알고리즘을 하나도 기억 못 해요",
+    "cardIds": [
+      8,
+      2,
+      7
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거의 힘(Strength) 카드가 말해요. 예전에 “알고리즘이 안 외워져!” 했을 때도 어떻게든 버텼죠? 그때 당신은 완전 주먹구구였어도 일단 앉아서 꾸준히 붙잡는 근력 쌓아뒀어요. 지금 그 힘이 남아 있어요.",
+    "present": "현재의 여사제(The High Priestess)는 딱 한 마디예요. 기억이 안 나는 건 게으름이 아니라, 머릿속이 ‘정리 중’이라 그래요. 코딩 테스트에서 특히 블랙박스처럼 숨겨둔 감이 슬쩍 나올 타입! 일단 문제를 읽고 손을 올리면, 떠오르는 것부터 순서대로 붙어요.",
+    "future": "미래의 전차(The Chariot)는 “알고리즘이 기억난다”보다 “통제한다”에 가까워요. 한 문제, 한 함수, 한 입력값만 딱 잡고 계속 전진하면, 점수는 생각보다 당신 편이 돼요. 길을 헤매도 방향키 잡는 순간 달려가거든요.",
+    "closing": "오늘은 ‘전부 기억’ 말고 ‘한 번이라도 손에 코드’를 목표로 해요, 여사제의 정리와 전차의 직진이 같이 도와줄 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

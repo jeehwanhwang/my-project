@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-15",
+    "tags": [
+      "general"
+    ],
+    "worry": "퇴근하고 뭘 해야 알찬 저녁일지 모르겠어요",
+    "cardIds": [
+      13,
+      7,
+      2
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 XIII. 죽음(Death)이 깔려 있었어요. 뭔가 “끝!”이라고 생각한 순간, 사실은 반찬통 속 남은 마지막 한 조각처럼 정리되며 알차게 다시 시작할 자리가 생긴 거예요.",
+    "present": "현재 VII. 전차(The Chariot)라서요. 지금은 거창한 요리보다도 이동 동선이 먼저예요. 냉장고 열고 장 본 거 꺼내서 바로 행동에 옮기는 타입—배달 말고 본체를 움직이면 저녁이 금세 차가운 도시락에서 따뜻한 집밥으로 변신합니다.",
+    "future": "미래 II. 여사제(The High Priestess)는 메뉴 선택이 감으로 딱 맞아떨어진다는 느낌이에요. 오늘 당신이 뭘 “더 맛있을 것 같은지” 한 번만 체크하면, 대충 먹는 시간이 아니라 자꾸 생각나는 그저 그런 날이 아니게 될 거예요.",
+    "closing": "퇴근 후의 한 끼, 결국 당신 리듬이 정답이라서 오늘도 알차게 반짝일 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

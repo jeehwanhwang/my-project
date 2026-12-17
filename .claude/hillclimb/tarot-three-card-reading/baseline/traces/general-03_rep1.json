@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-03",
+    "tags": [
+      "general"
+    ],
+    "worry": "치킨을 먹을지 피자를 먹을지 한 시간째 고민 중이에요",
+    "cardIds": [
+      18,
+      0,
+      17
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 바람 잘 타던 XVIII. 달 카드가 있었네요. 치킨 광고의 달콤한 유혹이랑 피자 끝내주는 비주얼이 밤에 계속 재생돼서, 냄새 맡는 순간 머리가 “둘 다”로 자동 전환됐을 듯해요.",
+    "present": "현재의 0. 바보 카드는 지금의 1시간 고민을 딱 잘라 말해요. “왜 고민해?” 하고요. 바보처럼 그냥 한 입 먼저 떠보면, 취향이 알아서 고개를 끄덕여요. 소스 먼저냐, 치즈 먼저냐… 그 사소한 선택이 답이에요.",
+    "future": "미래의 XVII. 별은 결론이 ‘만족’ 쪽으로 뜬다는 분위기예요. 오늘 선택한 메뉴가 내일의 기분까지 반짝하게 만들어요. 혹시 반반이 안 되면, 다음엔 콤보로 행운을 예약하면 되겠죠.",
+    "closing": "결국 중요한 건 배고픔을 달래는 거예요—오늘은 별이 비추는 맛있는 선택 하시길 바랄게요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

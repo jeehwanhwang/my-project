@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-28",
+    "tags": [
+      "general"
+    ],
+    "worry": "마음이 허전한데 이유를 모르겠어요",
+    "cardIds": [
+      15,
+      21,
+      3
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거의 XV. 악마 카드가 딱 “어제까지는 괜찮은 척했네?” 하고 보여줘요. 딱히 큰일은 없었는데, 자꾸 마음 한쪽에 뭔가를 붙잡고 있던 느낌—예를 들면 생각을 더 붙들다 보니 허전함이 쌓였던 거죠.",
+    "present": "현재의 XXI. 세계는 허전한데도 이상하게 ‘완료’ 느낌이에요. 방금 끝낸 일, 정리한 마음, 혹은 ‘이 정도면 됐지’ 싶은데도 공기가 비어 있는 그 감정… 마치 이불은 덮었는데 TV 리모컨만 없는 기분이에요.",
+    "future": "미래의 III. 여황제는 그 빈칸을 알아서 채우는 카드예요. 허전함이 생길 자리에 따뜻한 루틴(간식, 샤워, 정리, 작은 산책) 같은 게 들어오면서 마음이 “아, 나 살아있네” 모드로 돌아올 가능성이 커요. 뭐랄까, 기분이 반찬처럼 슬쩍 차려지는 느낌이요.",
+    "closing": "오늘의 허전함도 끝내고, 내일의 따뜻함으로 갈아끼울 타이밍이에요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

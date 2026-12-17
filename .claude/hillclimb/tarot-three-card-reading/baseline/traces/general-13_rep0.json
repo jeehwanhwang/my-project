@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-13",
+    "tags": [
+      "general"
+    ],
+    "worry": "주말에 이사인데 박스가 아직 반도 안 쌌어요",
+    "cardIds": [
+      9,
+      5,
+      4
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 뽑힌 IX. 은둔자는 “혼자서 슬쩍, 근데 꾸준히” 타입이었어요. 박스도 반쯤 비워두고 생각만 너무 많이 하는 밤들… 그게 지금의 당신을 만든 비밀 체력입니다.",
+    "present": "현재의 V. 교황은 이번 이사에 딱 맞는 ‘정답 루트’ 카드예요. 누구 규칙대로? 지침대로요. 물품 라벨링, 순서 정하기, 버릴 건 버리기 같은 거요. 지금처럼 주말에 임박했을 때는 종교처럼 원칙이 편해요.",
+    "future": "미래의 IV. 황제는 마무리를 잡아주는 손맛! “이 방은 내가 책임” 모드가 켜지면서, 마지막 박스들이 폭풍처럼 정리돼요. 혼란 속에서도 당신이 지휘하면 집이 결국 꼬물꼬물 새 자리로 갑니다.",
+    "closing": "침대에서 걱정은 잠깐, 현실은 황제가 해결해 줄 거예요—주말에 생각보다 깔끔하게 턴하실 듯해요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

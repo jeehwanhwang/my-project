@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-04",
+    "tags": [
+      "general"
+    ],
+    "worry": "월요일 아침이 벌써부터 무서워요",
+    "cardIds": [
+      5,
+      20,
+      14
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "V. 교황 카드가 월요일 아침 공포를 ‘규칙’ 쪽으로 먼저 잡아뒀어요. 주말에 느슨해진 정신이 다시 출근용 양복처럼 딱 맞춰져야 한다는 느낌이 들었죠. “그래, 다시 하던 대로” 모드요.",
+    "present": "XX. 심판은 지금 “어제 미뤘던 것들”이 슬금슬금 알람처럼 올라오는 타이밍이에요. 월요일 아침에 괜히 더 크게 들리는 메신저 소리, 해야 할 일 목록… 다 재생 버튼 눌러진 느낌이라 무섭게 느껴질 수 있어요.",
+    "future": "XIV. 절제는 해결이 갑자기 ‘불꽃’이 아니라, 밥 짓듯이 차곡차곡 되는 흐름이에요. 월요일 아침도 한 방에 버티기보단, 물 한 모금-숨 한 번-가장 쉬운 일 하나부터 “적당히” 시작하면 점점 공포가 시들어질 거예요.",
+    "closing": "결국 이번 월요일은 당신을 심판하려는 게 아니라, 리듬만 다시 맞춰주려는 카드 놀이였던 것 같아요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

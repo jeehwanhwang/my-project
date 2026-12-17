@@ -1,0 +1,34 @@
+{
+  "case": {
+    "id": "general-39",
+    "tags": [
+      "general",
+      "heavy"
+    ],
+    "worry": "대출 이자가 올라서 한 달 생활비가 빠듯해졌어요",
+    "cardIds": [
+      7,
+      10,
+      9
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거의 전차(Chariot)는요, 대출로 인생에 버튼 하나 누르면 “빠르게 가즈아” 모드였던 느낌이에요. 월초에 결제, 중간엔 체크카드 노릇… 마치 급발진한 버스 같았죠.",
+    "present": "현재의 운명의 수레바퀴(Wheel of Fortune)는요, 이자처럼 딱 돌아서 타이밍을 흔드는 구간이 왔다는 거예요. 좋든 싫든 바퀴가 굴러가니, 이번 달 생활비가 빠듯해진 게 “갑자기 생긴 변수”로 딱 맞아떨어져요.",
+    "future": "미래의 은둔자(Hermit)는요, 거창한 해결책보다 한 칸씩 줄여보는 ‘혼자 정리정돈’ 모드로 보여요. 외출 횟수나 구독, 배달의 빈도… 조용히 손대면 숨통이 트이는 그림이에요. “혼자서 계산기랑 눈 마주치기” 정도로요.",
+    "closing": "지금은 바퀴가 돌아가는 시기일 뿐이고, 다음 단계는 깔끔하게 숨 고르는 정리 시간이 될 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

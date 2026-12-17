@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-26",
+    "tags": [
+      "general"
+    ],
+    "worry": "같이 사는 룸메이트가 설거지를 안 해요",
+    "cardIds": [
+      8,
+      20,
+      17
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 힘(Strength)은 있었어요. 혼자라도 “그래, 내가 오늘은 한 번 더” 하던 그 근육처럼 버텼죠. 설거지 더미를 보면 괜히 카페트가 눅눅해지는 기분, 그거 견뎌내신 타입이에요.",
+    "present": "현재는 심판(Judgement) 카드예요. 룸메이트의 ‘안 할래요’ 모드가 슬슬 소환되는 타이밍랄까요. 오늘밤만 유난히 스스로를 되돌아보게 될 것 같고요, 당신도 “이건 내 양심의 판결문”이라고 느낄 듯해요.",
+    "future": "미래는 별(The Star). 해결책이 거창한 법정 드라마가 아니라, 물 내리면 반짝이는 느낌으로 정리될 가능성이 커요. 서로 규칙이 정리되면 주방이 갑자기 조용해지고, 당신은 다시 밤에 폰만 보며 편하게 숨 쉴 수 있겠어요.",
+    "closing": "결국 주방은 다 같이 쓰는 우주라서, 내일은 좀 더 반짝이는 쪽으로 정렬될 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

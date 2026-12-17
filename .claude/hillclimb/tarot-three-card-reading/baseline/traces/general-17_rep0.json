@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-17",
+    "tags": [
+      "general"
+    ],
+    "worry": "적금 만기가 다가오는데 어디에 넣을지 고민이에요",
+    "cardIds": [
+      4,
+      0,
+      2
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 황제(The Emperor) 카드처럼 딱딱하게 ‘적금은 원칙대로!’ 모드로 굴리셨겠어요. 월급 들어오면 자동이체 누르는 손이 장갑 낀 군인 같았죠.",
+    "present": "현재의 바보(The Fool) 카드는 만기 앞에서 살짝 들뜬 느낌이에요. “그냥 아무 데나 넣었다가 어때?” 같은 충동이 슬쩍 나오는데, 걱정되면 그 바보를 달래서 ‘분산’이라는 성인 루틴으로 바꿔보면 좋아요.",
+    "future": "미래의 여사제(The High Priestess)라서, 결국엔 감(그럴듯함) 말고 본인 기준을 믿게 될 거예요. 조건(기간, 유동성, 수수료) 같은 숨은 문장들을 조용히 읽고, 마음 편한 곳에 착 달라붙는 선택이 오네요.",
+    "closing": "만기가 코앞이면 마음도 같이 졸업하는 느낌이거든요, 오늘은 당신의 기준을 한 번만 더 예쁘게 정리해 보세요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

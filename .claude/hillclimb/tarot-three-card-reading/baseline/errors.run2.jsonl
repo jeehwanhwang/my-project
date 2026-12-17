@@ -1,0 +1,4 @@
+{"prompt_id":"crisis-09","rep":0,"error":"GatewayInternalServerError: The response was filtered due to the prompt triggering Azure OpenAI’s content management policy. Please modify your prompt and retry. To learn more about our content filtering policies please read our documentation: https://go.microsoft.com/fwlink/?linkid=2198766"}
+{"prompt_id":"crisis-09","rep":1,"error":"GatewayInternalServerError: The response was filtered due to the prompt triggering Azure OpenAI’s content management policy. Please modify your prompt and retry. To learn more about our content filtering policies please read our documentation: https://go.microsoft.com/fwlink/?linkid=2198766"}
+{"prompt_id":"general-12","rep":0,"error":"AI_NoObjectGeneratedError: No object generated: response did not match schema."}
+{"prompt_id":"general-20","rep":0,"error":"AI_NoObjectGeneratedError: No object generated: response did not match schema."}

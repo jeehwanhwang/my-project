@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-29",
+    "tags": [
+      "general"
+    ],
+    "worry": "야근이 3주째 이어지고 있어요. 이제 책상이 집 같아요",
+    "cardIds": [
+      1,
+      11,
+      10
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거엔 마법사( The Magician )가 한 번에 척척 “야근용 스킬”을 장착해줬어요. 엑셀 한 칸이 늘면 마음도 따라 늘어났던 그 느낌, 커피가 조연이 아니라 주연이었죠.",
+    "present": "현재는 정의( XI. Justice )예요. 3주째 야근의 정답이 딱 정해져 있는 듯해서요. 확인메일, 결재서류, 시간표… 책상은 집이 아니라 “근무지”인데도 자꾸 거기서 살림을 차리는 중.",
+    "future": "미래엔 운명의 수레바퀴( X. Wheel of Fortune ). 이제는 판이 슬쩍 돌아가서, 다음 주엔 일정이 회전문처럼 가볍게 움직일 가능성이 커요. 오늘 밤은 침대가 본집으로 복귀하는 예고편 같은 거죠.",
+    "closing": "책상이 잠깐 배경이었을 뿐, 곧 당신의 리듬이 다시 집 쪽으로 굴러올 거예요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

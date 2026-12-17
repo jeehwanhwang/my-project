@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-12",
+    "tags": [
+      "general"
+    ],
+    "worry": "카톡 답장을 세 시간째 안 하는 사람이 있어요",
+    "cardIds": [
+      12,
+      11,
+      10
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 XII. 매달린 사람 카드는 “답장을 해야 하는데 내 마음만 공중에 매달린” 그 느낌이었어요. 상대가 지금 당신보다 정적에 더 오래 버티는 중이랄까요, 카톡 알림은 있는데 답은 없는 그 공중부양.",
+    "present": "현재 XI. 정의 카드는 딱 ‘계산기’ 모드예요. 누가 먼저 잘못했냐, 선을 어디까지 넘었냐 같은 걸 마음속에서 재고 있는 타입일 수 있어요. 그래서 당신이 툭 던진 말이 판정문처럼 느껴졌을지도요.",
+    "future": "미래 X. 운명의 수레바퀴는 드디어 타이밍이 돌아온다는 신호예요. 3시간의 공백이 갑자기 “아 맞다!”로 정렬되거나, 대화 흐름이 한 번에 굴러가면서 매끈해질 가능성이 커요. 답이 늦어도 바퀴가 돌면 소식은 붙어요.",
+    "closing": "오늘은 당신이 매달릴 차례가 아니고, 다음 회차엔 대화가 다시 굴러가길 기대해요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}

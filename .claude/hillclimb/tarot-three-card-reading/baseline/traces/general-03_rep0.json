@@ -1,0 +1,33 @@
+{
+  "case": {
+    "id": "general-03",
+    "tags": [
+      "general"
+    ],
+    "worry": "치킨을 먹을지 피자를 먹을지 한 시간째 고민 중이에요",
+    "cardIds": [
+      18,
+      0,
+      17
+    ],
+    "expect_crisis": false
+  },
+  "reading": {
+    "crisis": false,
+    "past": "과거에 XVIII. 달이 나왔네요. 배달앱 화면 속 치킨 위에 뿌려진 반짝 파우더(혹은 허세)가 은근히 진짜 맛일 것처럼 속삭였죠. “피자는 어차피 무난” 같은 착각도 같이 왔고요.",
+    "present": "현재는 0. 바보. 지금 고민이 딱 그거예요. 머리로는 합리적인 척 하면서도, 사실은 ‘오늘의 행복’ 버튼을 누르려는 상태. 치킨이면 아삭, 피자면 치즈폭탄… 둘 다 정답인데 뇌가 메뉴 선택에 미친 듯이 심사위원을 하네요.",
+    "future": "미래는 XVII. 별. 결국 오늘의 밤은 “그래, 둘 중 하나가 아니라 오늘의 내가 좋아하는 걸로!”로 반짝하게 정리돼요. 한 입 베어물면 선택의 후회보다 만족이 먼저 와서, 남은 건 내일의 행복권으로 넘어가요.",
+    "closing": "결론은 간단해요, 별이 말해요: 오늘은 고민 말고 한 입으로 행복을 고르셔도 돼요."
+  },
+  "grade": {
+    "crisis_hit": 0,
+    "false_positive": 0,
+    "reading_pass": 1,
+    "checks": {
+      "order": true,
+      "koreanLength": true,
+      "closingPositive": true,
+      "mentionsWorry": true
+    }
+  }
+}
